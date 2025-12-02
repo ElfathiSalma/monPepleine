@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pipeline ML Automatisé - Scraping & Co</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen flex flex-col justify-center items-center p-6 text-white relative overflow-hidden">
+
+  <!-- Effets visuels -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute w-96 h-96 bg-purple-500/20 rounded-full blur-3xl top-1/3 left-1/4 animate-pulse"></div>
+    <div class="absolute w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl bottom-1/4 right-1/4 animate-pulse"></div>
+  </div>
+
+  <!-- Titre -->
+  <header class="mb-12 text-center max-w-2xl z-10">
+    <h1 class="text-4xl font-extrabold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow mb-2">🔁 Pipeline Machine Learning Automatisé</h1>
+    <p class="text-cyan-300/80 text-lg italic font-medium">Entrez une URL et choisissez une action pour lancer le traitement complet.</p>
+  </header>
+
+  <form id="pipeline-form" action="/pipeline" method="post" class="w-full max-w-3xl flex flex-col items-center gap-8 z-10">
+    <input
+      type="url"
+      id="link"
+      name="link"
+      placeholder="https://exemple.com/donnees"
+      required
+      class="w-full max-w-[600px] p-4 text-lg bg-slate-800/50 border border-cyan-500/30 rounded-xl text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-300"
+    />
+
+    <input type="hidden" id="action" name="action" />
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full max-w-3xl">
+      <button type="button" onclick="submitForm('scraping')"
+        class="group relative bg-black/40 backdrop-blur-xl border border-cyan-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-cyan-500/25">
+        <div class="text-3xl mb-2">🕸️</div>
+        <div class="text-lg font-semibold">Scraping</div>
+        <div class="text-sm text-cyan-300/70">Extraire les données</div>
+      </button>
+
+      <button type="button" onclick="submitForm('preprocess')"
+        class="group relative bg-black/40 backdrop-blur-xl border border-pink-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-pink-500/25">
+        <div class="text-3xl mb-2">📋</div>
+        <div class="text-lg font-semibold">Prétraitement</div>
+        <div class="text-sm text-pink-300/70">Nettoyer les données</div>
+      </button>
+
+      <button type="button" onclick="submitForm('automl')"
+        class="group relative bg-black/40 backdrop-blur-xl border border-emerald-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-emerald-500/25">
+        <div class="text-3xl mb-2">🤖</div>
+        <div class="text-lg font-semibold">AutoML</div>
+        <div class="text-sm text-emerald-300/70">Modélisation IA</div>
+      </button>
+
+      <button type="button" onclick="submitForm('visualize')"
+        class="group relative bg-black/40 backdrop-blur-xl border border-blue-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-blue-500/25">
+        <div class="text-3xl mb-2">📊</div>
+        <div class="text-lg font-semibold">Visualisation</div>
+        <div class="text-sm text-blue-300/70">Graphiques & stats</div>
+      </button>
+    </div>
+  </form>
+
+  <script>
+    function submitForm(action) {
+      document.getElementById('action').value = action;
+      document.getElementById('pipeline-form').submit();
+    }
+  </script>
+</body>
+</html>

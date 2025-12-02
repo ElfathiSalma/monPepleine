@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pipeline ML Automatisé</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
+
+  <!-- Particules -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute w-96 h-96 bg-purple-500/20 rounded-full blur-3xl top-1/3 left-1/4 animate-pulse"></div>
+    <div class="absolute w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl bottom-1/4 right-1/4 animate-pulse"></div>
+  </div>
+
+  <!-- Titre -->
+  <header class="mb-10 text-center max-w-xl z-10">
+    <h1 class="text-4xl font-extrabold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow mb-2">
+      🔁 Pipeline Machine Learning Automatisé
+    </h1>
+    <p class="text-cyan-300/80 text-lg italic font-medium">
+      Transformez vos données en modèles en un seul clic.
+    </p>
+  </header>
+
+  <!-- Upload fichier CSV -->
+  <div class="w-full max-w-xl mb-12 flex flex-col gap-4 items-center z-10">
+    <label class="text-cyan-300 font-semibold">📁 Importer un fichier CSV :</label>
+    <input 
+      type="file" 
+      id="csvfile" 
+      accept=".csv"
+      class="file:bg-cyan-400/20 file:text-cyan-300 file:px-4 file:py-2 file:rounded-lg file:font-semibold file:border-0 
+             text-white cursor-pointer w-full border border-cyan-500/30 bg-slate-800/50 rounded-xl p-2 focus:ring-2 focus:ring-cyan-400"
+    />
+  </div>
+
+  <!-- Boutons d'action -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl w-full px-4 mb-16 z-10">
+    <button onclick="submitCsvAction('preprocess')" 
+      class="group relative bg-black/40 backdrop-blur-xl border border-pink-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-pink-500/25">
+      <div class="text-3xl mb-2">📋</div>
+      <div class="text-lg font-semibold">Prétraitement</div>
+    </button>
+
+    <button onclick="submitCsvAction('visualize')" 
+      class="group relative bg-black/40 backdrop-blur-xl border border-blue-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-blue-500/25">
+      <div class="text-3xl mb-2">📊</div>
+      <div class="text-lg font-semibold">Visualisation</div>
+    </button>
+
+    <button onclick="submitCsvAction('automl')" 
+      class="group relative bg-black/40 backdrop-blur-xl border border-emerald-400/30 rounded-2xl p-6 transition-all hover:scale-105 hover:border-transparent shadow-2xl hover:shadow-emerald-500/25">
+      <div class="text-3xl mb-2">🤖</div>
+      <div class="text-lg font-semibold">AutoML</div>
+    </button>
+  </div>
+
+  <!-- Formulaire caché -->
+  <form id="csv-action-form" action="/pipeline" method="post" enctype="multipart/form-data" class="hidden">
+    <input type="hidden" name="action" id="csv-action-hidden" />
+    <input type="file" name="csvfile" id="csv-hidden-file" />
+  </form>
+
+  <script>
+    function submitCsvAction(action) {
+      const originalFileInput = document.getElementById('csvfile');
+      const hiddenFileInput = document.getElementById('csv-hidden-file');
+      const form = document.getElementById('csv-action-form');
+
+      if (!originalFileInput.files.length) {
+        alert("📁 Veuillez d'abord importer un fichier CSV.");
+        return;
+      }
+
+      const dt = new DataTransfer();
+      dt.items.add(originalFileInput.files[0]);
+      hiddenFileInput.files = dt.files;
+
+      document.getElementById('csv-action-hidden').value = action;
+      form.submit();
+    }
+  </script>
+</body>
+</html>
